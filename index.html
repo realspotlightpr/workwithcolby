@@ -3714,6 +3714,7 @@
     </style>
     <link rel="stylesheet" href="assets/scroll-progress.css" />
     <link rel="stylesheet" href="assets/consulting.css" />
+    <link rel="stylesheet" href="assets/holiday-pricing.css" />
   </head>
   <body>
     <div class="mobile-depth-light" aria-hidden="true"></div>
@@ -4142,7 +4143,8 @@
         </div>
       </section>
 
-      <section class="plans" id="plans">
+      <section class="plans" id="plans" data-holiday-section>
+        <div class="holiday-snow" data-holiday-snow aria-hidden="true" hidden></div>
         <div class="wrap">
           <div class="sec-head center" data-reveal>
             <span class="eyebrow">Choose your fit</span>
@@ -4152,10 +4154,10 @@
               the scope and complexity of what you’re running.
             </p>
           </div>
-          <div class="pricing-alert" data-reveal>
+          <div class="pricing-alert" data-reveal data-holiday-offer hidden>
             <div class="pricing-alert-copy">
-              <span>Your personal 18-hour rate hold</span>Lock in 10% savings
-              with a 4-month agreement.
+              <span>Christmas offer · Ends December 20</span>Save 10% with a 4-month agreement.
+              <small>Ends at midnight Puerto Rico time.</small>
             </div>
             <div
               class="countdown"
@@ -4163,8 +4165,10 @@
               aria-label="Time remaining until this offer ends"
             ></div>
           </div>
+          <button class="holiday-motion" type="button" data-holiday-pause aria-pressed="false" hidden>Pause falling snow</button>
           <div
             class="billing-switch"
+            data-holiday-offer hidden
             role="group"
             aria-label="Choose billing term"
             data-reveal
@@ -4195,15 +4199,16 @@
                 operator focused on the main business.
               </p>
               <div class="price">
-                <span data-price>$1,080</span> <small>/ month</small>
+                <span data-price>$1,200</span> <small>/ month</small>
               </div>
               <p class="billing-detail" data-billing-detail>
-                <strong>Save $480</strong> · $4,320 for 4 months
+                Flexible month-to-month service
               </p>
               <ul>
                 <li>Unlimited task, design and development requests</li>
                 <li>One active priority at a time</li>
                 <li>AI implementation and automation</li>
+                <li class="consult-benefit"><span><b class="plan-feature-new">NEW</b> AI workflow and implementation consultations<small>Up to 2 per month</small></span></li>
                 <li>IT support and integrations</li>
                 <li>Premium tools included</li>
               </ul>
@@ -4225,17 +4230,17 @@
                 or client projects at once.
               </p>
               <div class="price">
-                <span data-price>$1,800</span> <small>/ month</small>
+                <span data-price>$2,000</span> <small>/ month</small>
               </div>
               <p class="billing-detail" data-billing-detail>
-                <strong>Save $800</strong> · $7,200 for 4 months
+                3-month minimum
               </p>
               <ul>
                 <li class="spotlight-benefit">
                   Two active projects moving at the same time
                 </li>
                 <li>Priority turnaround</li>
-                <li>Higher strategy and consulting access</li>
+                <li class="consult-benefit"><span><b class="plan-feature-new">NEW</b> AI workflow and implementation consultations<small>Up to 4 per month</small></span></li>
                 <li>Unlimited cross-discipline requests</li>
                 <li>Premium tools included</li>
               </ul>
@@ -4833,12 +4838,11 @@
 
     <aside
       class="offer-bar"
-      data-offer-bar
+      data-offer-bar data-holiday-offer hidden
       aria-label="Limited four-month pricing offer"
     >
       <div class="offer-bar-copy">
-        <strong>Save 10% with a 4-month agreement</strong>Your discounted rate
-        is held for 18 hours
+        <strong>Christmas offer: save 10% for 4 months</strong>Ends December 20 · Puerto Rico time
       </div>
       <div
         class="countdown"
@@ -4916,6 +4920,7 @@
         </div>
       </div>
     </footer>
+    <script src="assets/service-offer.js"></script>
     <script>
       var nav = document.getElementById("nav"),
         menu = document.querySelector(".menu-btn");
@@ -4950,100 +4955,26 @@
           discountDetail: "<strong>Save $800</strong> · $7,200 for 4 months",
         },
       };
-      billingOptions.forEach(function (option) {
-        option.addEventListener("click", function () {
-          var discounted = option.dataset.term === "four-month";
-          billingOptions.forEach(function (button) {
-            var active = button === option;
-            button.classList.toggle("active", active);
-            button.setAttribute("aria-pressed", String(active));
-          });
-          document.querySelectorAll("[data-plan]").forEach(function (card) {
-            var details = billingPlans[card.dataset.plan];
-            card.querySelector("[data-price]").textContent = discounted
-              ? details.discounted
-              : details.monthly;
-            card.querySelector("[data-billing-detail]").innerHTML = discounted
-              ? details.discountDetail
-              : details.monthlyDetail;
-          });
+      function selectBilling(discounted) {
+        discounted = discounted && !!window.wwcHolidayOfferActive && window.wwcHolidayOfferActive();
+        billingOptions.forEach(function (button) {
+          var active = button.dataset.term === (discounted ? "four-month" : "monthly");
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-pressed", String(active));
         });
+        document.querySelectorAll("[data-plan]").forEach(function (card) {
+          var details = billingPlans[card.dataset.plan];
+          card.querySelector("[data-price]").textContent = discounted ? details.discounted : details.monthly;
+          card.querySelector("[data-billing-detail]").innerHTML = discounted ? details.discountDetail : details.monthlyDetail;
+        });
+      }
+      billingOptions.forEach(function (button) {
+        button.addEventListener("click", function () { selectBilling(button.dataset.term === "four-month"); });
       });
-      var offerStorageKey = "wwc-18-hour-rate-hold-v1",
-        offerDeadline,
-        countdowns = document.querySelectorAll("[data-countdown]");
-      try {
-        var savedOfferDeadline = Number(localStorage.getItem(offerStorageKey));
-        if (savedOfferDeadline) {
-          offerDeadline = savedOfferDeadline;
-        } else {
-          offerDeadline = Date.now() + 18 * 60 * 60 * 1000;
-          localStorage.setItem(offerStorageKey, String(offerDeadline));
-        }
-      } catch (storageError) {
-        offerDeadline = Date.now() + 18 * 60 * 60 * 1000;
-      }
-      function updateCountdown() {
-        var remaining = Math.max(0, offerDeadline - Date.now()),
-          hours = Math.floor(remaining / 3600000),
-          minutes = Math.floor((remaining % 3600000) / 60000),
-          seconds = Math.floor((remaining % 60000) / 1000);
-        var values = [
-          ["Hrs", hours],
-          ["Min", minutes],
-          ["Sec", seconds],
-        ];
-        countdowns.forEach(function (clock) {
-          clock.innerHTML = values
-            .map(function (item) {
-              return (
-                '<span class="count-unit"><b>' +
-                String(item[1]).padStart(2, "0") +
-                "</b><small>" +
-                item[0] +
-                "</small></span>"
-              );
-            })
-            .join("");
-        });
-        if (!remaining) {
-          clearInterval(countdownTimer);
-          document.querySelector(".pricing-alert").hidden = true;
-          document.querySelector("[data-offer-bar]").hidden = true;
-        }
-      }
-      updateCountdown();
-      var countdownTimer = setInterval(updateCountdown, 1000);
-      var offerBar = document.querySelector("[data-offer-bar]"),
-        offerDismissed = false,
-        footerInView = false;
-      function setOfferBar() {
-        offerBar.classList.toggle(
-          "show",
-          !offerDismissed &&
-            !footerInView &&
-            !offerBar.hidden &&
-            window.scrollY > 520,
-        );
-      }
-      window.addEventListener("scroll", setOfferBar, { passive: true });
-      if ("IntersectionObserver" in window) {
-        var footerObserver = new IntersectionObserver(
-          function (entries) {
-            footerInView = entries[0].isIntersecting;
-            setOfferBar();
-          },
-          { threshold: 0.05 },
-        );
-        footerObserver.observe(document.querySelector("footer"));
-      }
-      setOfferBar();
-      document
-        .querySelector("[data-offer-close]")
-        .addEventListener("click", function () {
-          offerDismissed = true;
-          offerBar.classList.remove("show");
-        });
+      document.addEventListener("wwc-offer-change", function (event) {
+        if (!event.detail.active) selectBilling(false);
+      });
+      selectBilling(true);
       var taskCarousel = document.querySelector(".task-type-grid"),
         originalTaskCards = [].slice.call(taskCarousel.children);
       originalTaskCards.forEach(function (card) {
