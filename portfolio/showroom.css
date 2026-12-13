@@ -61,3 +61,13 @@
 .sr-wrap :focus-visible,.sr-modal :focus-visible{outline:3px solid #4daec8;outline-offset:3px}
 @media(max-width:1030px){.sr-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:680px){.sr-intro{grid-template-columns:1fr;gap:10px}.sr-controls{align-items:stretch;flex-direction:column}.sr-search input{width:100%}.sr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sr-card-body{padding:10px}.sr-modal-notes:has(.sr-note-image:not([hidden])){grid-template-columns:1fr}.sr-modal-bar{margin-bottom:8px}.sr-dialog{border-radius:17px}.sr-modal-tools{flex-wrap:wrap}.sr-mark{font-size:.61rem}}
+.sr-style-controls{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+.sr-style-controls button{font:inherit;font-weight:800;font-size:.87rem;border:1px solid #858ec5;border-radius:10px;padding:9px 12px;color:#24356b;background:#eeefff;cursor:pointer}
+.sr-style-controls button[aria-pressed=true]{border-color:#3b46aa;background:#404db3;color:#fff}
+.sr-style-group{margin:22px 0 44px}
+.sr-style-group[hidden]{display:none}
+.sr-style-head{padding:0 0 11px;border-bottom:1px solid #d4dce2;margin-bottom:12px}
+.sr-style-head h3{font:900 clamp(23px,3vw,39px)/1.06 "Fraunces",Georgia,serif;letter-spacing:-.035em;margin:0 0 4px;color:#122946}
+.sr-style-head p{margin:0;color:#4b6171;font-size:.85rem;line-height:1.55}
+.sr-controls .sr-filters button{font-size:.79rem;padding:7px 10px}
+@media(max-width:680px){.sr-style-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.sr-style-controls button{text-align:left;font-size:.78rem;padding:8px}.sr-style-group{margin-bottom:34px}}
