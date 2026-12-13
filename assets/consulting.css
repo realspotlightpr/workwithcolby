@@ -1,0 +1,14 @@
+.consulting-card {
+  display:grid; grid-template-columns:1.1fr .9fr; align-items:center; gap:clamp(20px,4vw,42px);
+  max-width:1040px; margin:0 auto 34px; padding:clamp(22px,4vw,42px);
+  color:#fff; border:1px solid #1c5660; border-radius:27px;
+  background:radial-gradient(ellipse at right top,#175b60,transparent 68%),#0b243b;
+}
+.consulting-card h2,.consulting-card h3 { color:inherit; margin:8px 0 12px; font-size:clamp(1.85rem,4vw,3rem); }
+.consulting-card p { color:#d1e5ec; margin:0 0 20px; max-width:53ch; }
+.consulting-card .eyebrow { color:#a8f5e4; }
+.consulting-example { border:1px solid #52767e; border-radius:16px; padding:18px 20px; background:#0a2337a8; }
+.consulting-example b { display:block; color:#a8f5e4; margin-bottom:6px; }
+.consulting-example p { margin:0; }
+.consulting-card a:focus-visible { outline:3px solid #b1f8e8; outline-offset:4px; }
+@media(max-width:760px) { .consulting-card { grid-template-columns:1fr; } }

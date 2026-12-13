@@ -588,6 +588,7 @@
         color: rgba(255, 255, 255, 0.67);
       }
       .request-story {
+        overflow-x: clip;
         background: #fff;
       }
       .request-grid {
@@ -3712,6 +3713,7 @@
       }
     </style>
     <link rel="stylesheet" href="assets/scroll-progress.css" />
+    <link rel="stylesheet" href="assets/consulting.css" />
   </head>
   <body>
     <div class="mobile-depth-light" aria-hidden="true"></div>
@@ -3721,7 +3723,7 @@
           ><span class="logo-pic"></span>Work with Colby</a
         >
         <nav class="links" aria-label="Primary navigation">
-          <a href="#problem">The Problem</a><a href="#solution">What I Handle</a
+          <a href="/ai-consulting/">AI Consulting</a><a href="#solution">What I Handle</a
           ><a href="#process">How It Works</a><a href="#plans">Plans</a
           ><a href="/portfolio/">Portfolio</a><a class="client-login" href="https://login.workwithcolby.com/">Client Login</a
           ><a class="btn btn-primary" href="#apply">Tell Me What’s Stuck</a>
@@ -3730,7 +3732,7 @@
           Menu
         </button>
         <nav class="mobile" aria-label="Mobile navigation">
-          <a href="#problem">The Problem</a><a href="#solution">What I Handle</a
+          <a href="/ai-consulting/">AI Consulting</a><a href="#solution">What I Handle</a
           ><a href="#process">How It Works</a><a href="#plans">Plans</a
           ><a href="/portfolio/">Portfolio</a><a href="https://login.workwithcolby.com/">Client Login</a
           ><a class="btn" href="#apply">Tell Me What’s Stuck</a>
@@ -3746,12 +3748,11 @@
           muted
           loop
           playsinline
-          preload="auto"
-          poster="assets/hero-poster.jpg"
+          preload="none"
+          poster="assets/hero-poster-optimized.webp"
+          data-video-src="assets/hero-bg.mp4"
           aria-hidden="true"
-        >
-          <source src="assets/hero-bg.mp4" type="video/mp4" />
-        </video>
+        ></video>
         <div class="wrap hero-grid">
           <div class="hero-copy" data-reveal>
             <span class="eyebrow">Your on-demand tech department</span>
@@ -3760,13 +3761,13 @@
               <span class="grad">Your payroll doesn’t have to.</span>
             </h1>
             <p class="hero-lead">
-              Give Colby the AI, IT, design and development tasks slowing your
-              business down. Add unlimited requests, choose what matters next,
-              and get real work shipped—without hiring four different people.
+              I help business owners figure out where AI is worth using and build
+              the workflows that make it work. For ongoing website, IT, and
+              development needs, you can also hand me your tech backlog.
             </p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#apply">Tell me what’s stuck →</a
-              ><a class="btn btn-ghost" href="#process">See how it works</a>
+              ><a class="btn btn-ghost" href="/portfolio/#showroom">See my work</a>
             </div>
             <div class="trust">
               <div class="faces">
@@ -4003,7 +4004,7 @@
               <li>Unlimited task and revision requests</li>
               <li>Unlimited design asset requests</li>
               <li>Unlimited development requests</li>
-              <li>One active priority at a time for focused execution</li>
+              <li>One active priority on The Operator; two active projects on Growth Partner</li>
               <li>Premium AI and production tools included</li>
             </ul>
             <a class="btn btn-dark" href="#plans"
@@ -4068,8 +4069,8 @@
                 </div>
                 <h3>Choose what’s next</h3>
                 <p>
-                  You set the priority. Colby focuses on one active item so it
-                  gets finished instead of half-started.
+                  You set the priority. The Operator handles one active item at
+                  a time; Growth Partner can run two projects at once.
                 </p>
               </div>
               <div class="step is-after" data-process-step>
@@ -4097,8 +4098,8 @@
                 <b>One clear queue</b><span>Every request has a home</span>
               </div>
               <div class="process-outcome" data-process-outcome>
-                <b>One active priority</b
-                ><span>Focused work gets finished</span>
+                <b>Clear priorities</b
+                ><span>See what’s active and what’s next</span>
               </div>
               <div class="process-outcome" data-process-outcome>
                 <b>Continuous momentum</b
@@ -4411,10 +4412,21 @@
             <span class="eyebrow">Other services</span>
             <h2 id="other-services-title">Need a focused growth service?</h2>
             <p>
-              Switch between one-time builds, search visibility and a complete
-              social content system.
+              Get help with AI, a website build, SEO, or social media without signing up for monthly technical support.
             </p>
           </div>
+          <article class="consulting-card">
+            <div>
+              <span class="eyebrow">AI Consulting</span>
+              <h3>Find the first workflow worth automating.</h3>
+              <p>We’ll look at where your team loses time, pick one workflow to test, and decide how to measure whether AI is helping.</p>
+              <a class="btn btn-white" href="/ai-consulting/">Explore AI Consulting →</a>
+            </div>
+            <div class="consulting-example">
+              <b>Example: New quote requests</b>
+              <p>AI pulls job details from a web inquiry and drafts a reply. Your team checks it and hits send.</p>
+            </div>
+          </article>
           <div class="other-service-switcher" data-reveal>
             <input
               type="radio"
@@ -4786,7 +4798,7 @@
             <p>
               Tell me about the technical backlog, project or bottleneck. I’ll
               review it personally and help you decide whether The Operator,
-              Growth Partner or a one-time build fits best.
+              Growth Partner, AI consulting or a one-time build fits best.
             </p>
             <p>
               <strong>Prefer text?</strong><br /><a
@@ -4861,6 +4873,7 @@
             <h3>Services</h3>
             <nav aria-label="Footer services">
               <a href="other-services.html">All Other Services</a>
+              <a href="/ai-consulting/">AI Consulting</a>
               <a href="operator.html">The Operator</a
               ><a href="growth-partner.html">The Growth Partner</a
               ><a href="websites.html">Website Builds</a
@@ -5142,10 +5155,21 @@
       }
       var heroVideo = document.querySelector(".hero-video");
       if (heroVideo) {
-        heroVideo.muted = true;
-        heroVideo.defaultMuted = true;
-        var play = heroVideo.play();
-        if (play && play.catch) play.catch(function () {});
+        var desktopMotion = window.matchMedia("(min-width: 981px) and (prefers-reduced-motion: no-preference)");
+        function updateHeroVideo() {
+          var useVideo = desktopMotion.matches && !(navigator.connection && navigator.connection.saveData);
+          if (useVideo && !heroVideo.hasAttribute("src")) {
+            heroVideo.src = heroVideo.dataset.videoSrc;
+            var play = heroVideo.play();
+            if (play && play.catch) play.catch(function () {});
+          } else if (!useVideo && heroVideo.hasAttribute("src")) {
+            heroVideo.pause();
+            heroVideo.removeAttribute("src");
+            heroVideo.load();
+          }
+        }
+        if (desktopMotion.addEventListener) desktopMotion.addEventListener("change", updateHeroVideo);
+        window.addEventListener("load", updateHeroVideo);
       }
       var metaSection = document.getElementById("solution"),
         metaScene = document.querySelector(".meta-scene"),
