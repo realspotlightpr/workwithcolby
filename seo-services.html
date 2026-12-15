@@ -679,6 +679,7 @@
         "description": "Custom SEO dashboard, technical SEO implementation, local citation work and AI-assisted opportunity monitoring."
       }
     </script>
+    <link rel="stylesheet" href="/assets/wwc-contact.css" />
   </head>
   <body>
     <header class="nav">
@@ -721,10 +722,23 @@
                 recommending the right engagement.
               </p>
             </div>
-            <iframe
-              src="https://api.leadconnectorhq.com/widget/form/UIzyU9Iptnf4qtJmosXU"
-              title="Work with Colby SEO interest form"
-            ></iframe>
+            <form class="wwc-contact-form" name="project-inquiry" method="POST" action="/thanks/inquiry/" data-netlify="true" netlify-honeypot="company-website">
+              <input type="hidden" name="form-name" value="project-inquiry" />
+              <input type="hidden" name="source-page" value="SEO Services" />
+              <div hidden><label>Leave this blank <input name="company-website" tabindex="-1" autocomplete="off" /></label></div>
+              <div class="wwc-contact-grid">
+                <label>Full name <input type="text" name="name" maxlength="120" autocomplete="name" required /></label>
+                <label>Email <input type="email" name="email" maxlength="254" autocomplete="email" required /></label>
+                <label>Business name <small>(optional)</small><input type="text" name="business" maxlength="150" autocomplete="organization" /></label>
+                <label>Phone <small>(optional)</small><input type="tel" name="phone" maxlength="40" autocomplete="tel" /></label>
+              </div>
+              <label>Website <small>(optional)</small><input type="text" name="website" inputmode="url" maxlength="300" autocomplete="url" placeholder="yourwebsite.com" /></label>
+              <label>What can I help with? <select name="service"><option value="">Choose a service (optional)</option><option>AI consulting or automation</option><option>Website design or development</option><option>SEO</option><option>Social media</option><option>IT or software help</option><option>The Operator</option><option>Growth Partner</option><option>Something else</option></select></label>
+              <label>Tell me what you’re working on <textarea name="message" maxlength="4000" rows="4" required></textarea></label>
+              <button type="submit">Send my inquiry</button>
+              <p>I'll use these details to reply to your inquiry. <a href="/privacy.html">Privacy policy</a></p>
+              <p>Having trouble? <a href="sms:+17875493076">Text Colby at 787-549-3076</a>.</p>
+            </form>
           </div>
         </div>
       </section>
@@ -1057,14 +1071,16 @@
           <span class="eyebrow">Free SEO audit</span>
           <h2 id="seo-audit-title">Where should I send your audit?</h2>
           <p>Share your contact details. Colby will review your current visibility and follow up with your free audit.</p>
-          <form class="seo-audit-form" data-seo-audit-form>
+          <form class="seo-audit-form" name="seo-audit-request" method="POST" action="/thanks/seo-audit/" data-netlify="true" netlify-honeypot="company-website">
+            <input type="hidden" name="form-name" value="seo-audit-request" />
+            <input type="hidden" name="source-page" value="SEO Services / Free Audit" />
             <label class="seo-audit-field">Name<input type="text" name="name" autocomplete="name" maxlength="120" required /></label>
             <label class="seo-audit-field">Email<input type="email" name="email" autocomplete="email" maxlength="254" required /></label>
             <label class="seo-audit-field">Phone number<input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="40" required /></label>
-            <input class="seo-audit-honeypot" type="text" name="companyWebsite" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <input class="seo-audit-honeypot" type="text" name="company-website" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <button class="btn" type="submit">Request My Free Audit</button>
             <p class="seo-audit-status" role="status" aria-live="polite" data-seo-audit-status></p>
-            <p class="seo-audit-note">By submitting, you agree to be contacted about your audit. See the <a href="privacy.html">Privacy Policy</a>.</p>
+            <p class="seo-audit-note">By submitting, you agree to be contacted about your audit. See the <a href="privacy.html">Privacy Policy</a>. Having trouble? <a href="sms:+17875493076">Text Colby</a>.</p>
           </form>
         </div>
         <div class="seo-audit-success" data-seo-audit-success hidden>
