@@ -13,7 +13,8 @@
   <link rel="stylesheet" href="case-studies.css">
   <link rel="stylesheet" href="extra-cases.css">
   <link rel="stylesheet" href="showroom.css?v=4">
-</head>
+  <link rel="stylesheet" href="/assets/wwc-contact.css" />
+  </head>
 <body>
   <div class="progress" aria-hidden="true"><span></span></div>
   <header class="nav">
@@ -32,7 +33,23 @@
       </div>
       <div class="hero-stack hero-interest reveal">
         <div class="interest-heading"><span class="eyebrow">Start a project</span><h2>What do you need help moving?</h2><p>Tell me about the project, backlog or growth goal. I’ll review it personally and follow up directly.</p></div>
-        <iframe src="https://api.leadconnectorhq.com/widget/form/UIzyU9Iptnf4qtJmosXU" title="Work with Colby portfolio interest form"></iframe>
+        <form class="wwc-contact-form" name="project-inquiry" method="POST" action="/thanks/inquiry/" data-netlify="true" netlify-honeypot="company-website">
+              <input type="hidden" name="form-name" value="project-inquiry" />
+              <input type="hidden" name="source-page" value="Portfolio" />
+              <div hidden><label>Leave this blank <input name="company-website" tabindex="-1" autocomplete="off" /></label></div>
+              <div class="wwc-contact-grid">
+                <label>Full name <input type="text" name="name" maxlength="120" autocomplete="name" required /></label>
+                <label>Email <input type="email" name="email" maxlength="254" autocomplete="email" required /></label>
+                <label>Business name <small>(optional)</small><input type="text" name="business" maxlength="150" autocomplete="organization" /></label>
+                <label>Phone <small>(optional)</small><input type="tel" name="phone" maxlength="40" autocomplete="tel" /></label>
+              </div>
+              <label>Website <small>(optional)</small><input type="text" name="website" inputmode="url" maxlength="300" autocomplete="url" placeholder="yourwebsite.com" /></label>
+              <label>What can I help with? <select name="service"><option value="">Choose a service (optional)</option><option>AI consulting or automation</option><option>Website design or development</option><option>SEO</option><option>Social media</option><option>IT or software help</option><option>The Operator</option><option>Growth Partner</option><option>Something else</option></select></label>
+              <label>Tell me what you’re working on <textarea name="message" maxlength="4000" rows="4" required></textarea></label>
+              <button type="submit">Send my inquiry</button>
+              <p>I'll use these details to reply to your inquiry. <a href="/privacy.html">Privacy policy</a></p>
+              <p>Having trouble? <a href="sms:+17875493076">Text Colby at 787-549-3076</a>.</p>
+            </form>
       </div>
     </section>
 

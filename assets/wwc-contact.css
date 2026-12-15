@@ -1,0 +1,15 @@
+.wwc-contact-form,.wwc-thanks main{box-sizing:border-box;color:#12252e;background:#fffaf2;border:1px solid #dfe7e8;border-radius:16px;padding:clamp(16px,3vw,26px);text-align:left;line-height:1.45;font:inherit}
+.wwc-contact-form{display:grid;gap:12px;min-width:0;width:100%}
+.wwc-contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wwc-contact-form label{display:grid;gap:5px;min-width:0;font-size:.9rem;font-weight:700}
+.wwc-contact-form small{font-size:.78rem;font-weight:500;color:#435661}
+.wwc-contact-form input,.wwc-contact-form textarea,.wwc-contact-form select{box-sizing:border-box;min-width:0;width:100%;color:#12252e;background:#fff;border:1px solid #81939b;border-radius:9px;padding:.65rem .7rem;min-height:44px;font:inherit;font-size:16px}
+.wwc-contact-form textarea{resize:vertical}
+.wwc-contact-form button{min-height:44px;color:#fff;background:#124755;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer}
+.wwc-contact-form button:hover{background:#0e3540}
+.wwc-contact-form :focus-visible,.wwc-thanks a:focus-visible{outline:3px solid #27678a;outline-offset:2px}
+.wwc-contact-form p{margin:0;color:#304a55;font-size:.82rem;line-height:1.4}
+.wwc-contact-form a,.wwc-thanks a{color:#145368;text-decoration:underline}
+.wwc-thanks{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;box-sizing:border-box;background:#e9f3f5;font:16px/1.55 system-ui,sans-serif}
+.wwc-thanks main{width:min(100%,560px)}
+@media(max-width:540px){.wwc-contact-grid{grid-template-columns:1fr}}
