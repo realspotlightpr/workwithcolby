@@ -33,6 +33,8 @@
         "dateModified": "2026-08-04"
       }
     </script>
+    <link rel="stylesheet" href="/assets/website-forms.css">
+    <script defer src="/assets/website-forms.js"></script>
   </head>
   <body>
     <header class="nav">
@@ -81,50 +83,13 @@
               </p>
             </div>
           </div>
-          <form
-            class="lead-form"
-            name="seo-agent-resource"
-            method="POST"
-            data-netlify="true"
-            netlify-honeypot="company-website"
-          >
-            <input
-              type="hidden"
-              name="form-name"
-              value="seo-agent-resource"
-            /><input
-              type="hidden"
-              name="resource"
-              value="Seven SEO Agent Prompts"
-            />
-            <p hidden>
-              <label
-                >Do not fill this out: <input name="company-website"
-              /></label>
-            </p>
-            <label for="resource-name-prompts">Name</label
-            ><input
-              id="resource-name-prompts"
-              name="name"
-              type="text"
-              autocomplete="name"
-              placeholder="Your name"
-              required
-            /><label for="resource-email-prompts">Email</label
-            ><input
-              id="resource-email-prompts"
-              name="email"
-              type="email"
-              autocomplete="email"
-              placeholder="Your best email"
-              required
-            /><button class="btn" type="submit">Unlock Free Resources</button>
-            <p class="lead-form-note">
+          <div data-crm-form="488efd05-0592-447b-b3de-643f0fca8693" role="region" aria-label="Free SEO resources">
+            <p role="status">Loading form… <noscript>Please enable JavaScript to submit this form.</noscript></p>
+            <p data-crm-notice class="lead-form-note">
               Free practical resources plus occasional AI, SEO and technical
               growth notes. Unsubscribe anytime.
             </p>
-            <p class="lead-form-status" role="status" aria-live="polite"></p>
-          </form>
+          </div>
           <div class="lead-downloads">
             <strong>Your SEO prompt resources are unlocked.</strong>
             <div class="lead-download-links">
@@ -216,6 +181,6 @@
       document.getElementById("year").textContent = new Date().getFullYear();
     </script>
     <script src="assets/scroll-progress.js"></script>
-    <script src="assets/lead-gate.js"></script>
+
   </body>
 </html>

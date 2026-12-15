@@ -1,0 +1,27 @@
+/* Published CRM form controls, scoped to the existing marketing containers. */
+[data-crm-form], [data-crm-form] * { box-sizing:border-box; min-width:0; }
+[data-crm-form] [hidden], [data-crm-form][hidden] {display:none!important}
+[data-crm-form] .wwc-trap {position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden}
+[data-crm-form] .wwc-step { display:contents }
+[data-crm-form] :focus-visible {outline:3px solid #1466ce;outline-offset:3px}
+[data-crm-form] .wwc-choice { position:static;display:flex;gap:8px;align-items:center;width:auto;height:auto;clip:auto;overflow:visible }
+[data-crm-form] .wwc-choice input {width:20px;height:20px;min-height:20px}
+[data-crm-form] .wwc-choice,[data-crm-form] fieldset,[data-crm-form] h3,[data-crm-form] small {grid-column:1/-1}
+[data-crm-form] .error {color:#a83627}
+[data-crm-form] button {cursor:pointer}
+[data-crm-form] button:disabled {cursor:wait;opacity:.7}
+[data-crm-form] .wwc-back {min-height:43px;border:none;border-radius:9px;background:#ebf3fb;color:#1a3a5b;padding:8px 14px}
+.wwc-inline {padding:clamp(16px,3.5vw,35px);text-align:left;background:#fff;color:#1f2937;border-radius:12px}
+.form-shell:has(> .wwc-inline) {min-height:0!important;height:auto!important;overflow:visible}
+.wwc-inline .wwc-inquiry {display:grid;width:100%;gap:21px;font:500 14px/1.45 Inter,Arial,sans-serif}
+.wwc-inline .wwc-field {display:grid;gap:6px;font:inherit;color:#344054}
+.wwc-inline .wwc-field :is(input,textarea,select),[data-crm-form] .lead-form :is(select,textarea),[data-crm-form] .seo-audit-field :is(select,textarea) {display:block;width:100%;max-width:100%;background:#fff;color:#101828;border:1px solid #d0d5dd;border-radius:6px;min-height:43px;padding:8px 12px;box-shadow:0 1px 2px #1018280d;font:400 16px/24px Inter,Arial,sans-serif}
+.wwc-inline .wwc-field :is(input,textarea)::placeholder {color:#667085}
+.wwc-inline .wwc-field textarea {min-height:109px;resize:vertical}
+.wwc-inline button.wwc-send {padding:9px 14px;color:white;background:#155eef;border:0;border-radius:8px;font:600 14px/25px Roboto,Arial,sans-serif;min-height:44px;width:100%}
+.wwc-inline button.wwc-send:hover {background:#154cc0}
+.wwc-inline .wwc-status,.wwc-inline .wwc-done,.wwc-inline .wwc-notice {font:400 14px/1.55 Inter,Arial,sans-serif;text-align:center;margin:0;color:#344054}
+.wwc-inline .wwc-status:empty {display:none}
+.wwc-inline .wwc-notice a {color:#1849a9;text-decoration:underline}
+.wwc-inline .wwc-done {font-size:18px;padding:28px 0}
+@media(max-width:600px){.wwc-inline .wwc-inquiry{gap:16px}.wwc-inline{padding:14px}}
