@@ -3714,7 +3714,7 @@
     </style>
     <link rel="stylesheet" href="assets/scroll-progress.css" />
     <link rel="stylesheet" href="assets/consulting.css" />
-    <link rel="stylesheet" href="assets/holiday-pricing.css" />
+    <link rel="stylesheet" href="assets/holiday-pricing.css?v=20261224" />
     <link rel="stylesheet" href="/assets/website-forms.css">
     <script defer src="/assets/website-forms.js"></script>
   </head>
@@ -4158,8 +4158,8 @@
           </div>
           <div class="pricing-alert" data-reveal data-holiday-offer hidden>
             <div class="pricing-alert-copy">
-              <span>Christmas offer · Ends December 20</span>Save 10% with a 4-month agreement.
-              <small>Ends at midnight Puerto Rico time.</small>
+              <span>Holiday &amp; New Year offer · Ends January 1</span>Save 33% with a 4-month agreement.
+              <small>Available through January 1, 11:59 p.m. Puerto Rico time.</small>
             </div>
             <div
               class="countdown"
@@ -4189,7 +4189,7 @@
               data-term="four-month"
               aria-pressed="true"
             >
-              4 Months <span class="save">Save 10%</span>
+              4 Months <span class="save">Save 33%</span>
             </button>
           </div>
           <div class="plan-grid">
@@ -4201,7 +4201,7 @@
                 operator focused on the main business.
               </p>
               <div class="price">
-                <span data-price>$1,200</span> <small>/ month</small>
+                <span data-price>$1,200</span> <small>/ month</small><s class="holiday-old-price" data-regular-price hidden>$1,200/mo</s>
               </div>
               <p class="billing-detail" data-billing-detail>
                 Flexible month-to-month service
@@ -4232,7 +4232,7 @@
                 or client projects at once.
               </p>
               <div class="price">
-                <span data-price>$2,000</span> <small>/ month</small>
+                <span data-price>$2,000</span> <small>/ month</small><s class="holiday-old-price" data-regular-price hidden>$2,000/mo</s>
               </div>
               <p class="billing-detail" data-billing-detail>
                 3-month minimum
@@ -4832,7 +4832,7 @@
       aria-label="Limited four-month pricing offer"
     >
       <div class="offer-bar-copy">
-        <strong>Christmas offer: save 10% for 4 months</strong>Ends December 20 · Puerto Rico time
+        <strong>New Year offer: save 33% for 4 months</strong>Ends January 1 · Puerto Rico time
       </div>
       <div
         class="countdown"
@@ -4910,7 +4910,7 @@
         </div>
       </div>
     </footer>
-    <script src="assets/service-offer.js"></script>
+    <script src="assets/service-offer.js?v=20261224"></script>
     <script>
       var nav = document.getElementById("nav"),
         menu = document.querySelector(".menu-btn");
@@ -4934,15 +4934,15 @@
       var billingPlans = {
         operator: {
           monthly: "$1,200",
-          discounted: "$1,080",
+          discounted: "$804",
           monthlyDetail: "Flexible month-to-month service",
-          discountDetail: "<strong>Save $480</strong> · $4,320 for 4 months",
+          discountDetail: "<strong>Save $1,584</strong> · $3,216 for 4 months",
         },
         growth: {
           monthly: "$2,000",
-          discounted: "$1,800",
+          discounted: "$1,340",
           monthlyDetail: "3-month minimum",
-          discountDetail: "<strong>Save $800</strong> · $7,200 for 4 months",
+          discountDetail: "<strong>Save $2,640</strong> · $5,360 for 4 months",
         },
       };
       function selectBilling(discounted) {
@@ -4956,6 +4956,7 @@
           var details = billingPlans[card.dataset.plan];
           card.querySelector("[data-price]").textContent = discounted ? details.discounted : details.monthly;
           card.querySelector("[data-billing-detail]").innerHTML = discounted ? details.discountDetail : details.monthlyDetail;
+          card.querySelector("[data-regular-price]").hidden = !discounted;
         });
       }
       billingOptions.forEach(function (button) {

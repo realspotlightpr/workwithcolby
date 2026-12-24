@@ -29,3 +29,16 @@
 
 .plans[data-holiday-active] .billing-switch{margin-top:10px}
 .plans[data-holiday-active] .holiday-motion{scroll-margin-top:100px}
+
+/* Holiday to New Year: preserve quiet snow and bring in warm champagne accents. */
+[data-holiday-pause][hidden]{display:none!important}
+.plans[data-holiday-active]{background:radial-gradient(ellipse at 50% 0,#ffecd0 0,transparent 42%),linear-gradient(#e0edf5 0,#f7f5ee 54%,var(--cream) 100%)}
+.plans[data-holiday-active] .pricing-alert{background:linear-gradient(115deg,#fff8e7,#f0f6ff);border-color:#d6b674;box-shadow:0 8px 24px #86652e16}
+.plans[data-holiday-active] .pricing-alert-copy span{color:#865918}
+.plans[data-holiday-active] .plan:not(.featured){border-color:#dbc18e}
+.plans[data-holiday-active] .plan.featured{outline:1px solid #e6c37b;outline-offset:3px}
+.plans[data-holiday-active] .billing-option.active .save{background:#f5d48a;color:#3d280c}
+.holiday-snow i:nth-of-type(5n){background:#e7c37a;border-radius:1px;box-shadow:0 0 12px #bf8b3966}
+
+.holiday-old-price{display:block;font:600 .82rem/1.5 var(--font-body, sans-serif);opacity:.68;margin-top:4px}
+.holiday-old-price[hidden]{display:none!important}

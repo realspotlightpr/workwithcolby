@@ -4,3 +4,7 @@
 @media(prefers-reduced-motion:reduce){.service-rate-offer:after{animation:none}.service-offer-bar{transition:none}}
 
 [data-holiday-offer][hidden]{display:none!important}
+
+/* Warm champagne detailing on the time-limited holiday offer only. */
+.service-rate-offer:not([hidden]),.growth-offer-note:not([hidden]),.support-discount:not([hidden]){border-color:#d8b36c}
+.service-offer-bar:not([hidden]){box-shadow:0 -4px 24px #ab864325}

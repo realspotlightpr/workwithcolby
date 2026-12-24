@@ -1,7 +1,7 @@
 (function () {
   'use strict';
-  // December 20, 2026 through the end of the day in Puerto Rico (AST).
-  var deadline = Date.parse('2026-12-21T00:00:00-04:00');
+  // January 1, 2027 through the end of the day in Puerto Rico (AST).
+  var deadline = Date.parse('2027-01-02T00:00:00-04:00');
   var offers = document.querySelectorAll('[data-holiday-offer]');
   var clocks = document.querySelectorAll('[data-countdown],[data-service-countdown]');
   var section = document.querySelector('[data-holiday-section]');
