@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Work with Colby | CRM and client portal</title>
+<meta name="description" content="How Work with Colby manages client projects, uses Google sign-in and handles optional Gmail permissions for consent-based email.">
+<link rel="canonical" href="https://workwithcolby.com/crm/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf2;color:#102939;font:1.02rem/1.6 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+header,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-block:20px}
+header,footer,main{width:min(1064px,90%);margin:auto}
+header{border-bottom:1px solid #d6dfdf}
+a{display:inline-block;padding-block:10px;color:#154e9d;text-underline-offset:.22em;font-weight:650}
+a:focus-visible{outline:3px solid #bd4407;outline-offset:4px;border-radius:4px}
+.brand{font:700 1.34rem Georgia,serif;text-decoration:none;color:#102939}
+.brand::before{content:'';display:inline-block;width:12px;height:12px;border-radius:100%;background:#007877;margin-right:9px}
+.intro,.permissions{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:clamp(28px,6vw,85px);padding-block:clamp(34px,6vw,74px)}
+.kicker{color:#02615e;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}
+h1,h2{font:700 clamp(2.4rem,6vw,4.95rem)/1.04 Georgia,serif;letter-spacing:-.04em;text-wrap:balance}
+h1{margin:16px 0 23px}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);margin:13px 0 18px}
+p{color:#385664;max-width:64ch}
+.lead{font-size:clamp(1.03rem,2vw,1.18rem)}
+.cta{margin:24px 0 8px;border-radius:10px;padding:14px 22px;background:#245eb8;color:white;text-decoration:none}
+.cta:hover{background:#174485}
+.panel{border-radius:24px;background:#0a2936;padding:clamp(24px,4vw,40px);box-shadow:0 14px 30px #0d273012}
+.panel h2{color:#fffaf2;margin-top:0;font-size:1.85rem}
+.panel div{padding:16px 0;border-top:1px solid #45616b}
+.panel div:last-child{padding-bottom:0}
+.panel h3{color:#9ee7df;font-size:1.02rem}
+.panel p{color:#e6edef;font-size:.96rem;margin-top:6px}
+.permissions{border-block:1px solid #d6dfdf;align-items:start;grid-template-columns:1fr 1.26fr}
+.status{background:#ffedc9;color:#643800;font-weight:700;font-size:.87rem;display:inline-block;padding:6px 12px;border-radius:9px}
+.steps{margin:0;padding:0;list-style:none;counter-reset:step}
+.steps li{position:relative;counter-increment:step;padding-left:52px}
+.steps li+li{margin-top:23px}
+.steps li::before{content:counter(step);position:absolute;top:0;left:0;width:36px;height:36px;text-align:center;line-height:36px;background:#d9f2ed;color:#095451;border-radius:50%;font-weight:800}
+.steps p{margin-top:4px}
+h3{font-size:1.08rem}
+footer{font-size:.93rem}
+footer nav{display:flex;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){.intro,.permissions{grid-template-columns:1fr}.steps li{padding-left:46px}header,footer{column-gap:14px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="https://workwithcolby.com/">Work with Colby</a><a href="https://workwithcolby.com/privacy">Privacy Policy</a></header>
+<main>
+<section class="intro" aria-labelledby="title">
+<div>
+<p class="kicker">CRM &amp; client portal</p>
+<h1 id="title">Work with Colby</h1>
+<p class="lead">A shared place for clients to follow their projects and request website changes. Our team uses the CRM to manage contacts, appointments and client work.</p>
+<a class="cta" href="https://portal.workwithcolby.com/">Open the portal <span aria-hidden="true">↗</span></a>
+<p>Access depends on your role and assignments.</p>
+</div>
+<div class="panel">
+<h2>How sign-in works</h2>
+<div><h3>Verify your identity</h3><p>Google sign-in supplies your account ID, verified email address and basic profile so we can recognize your account.</p></div>
+<div><h3>See your own work</h3><p>Assigned clients can open their projects and websites. The team manages access separately.</p></div>
+<div><h3>Keep your inbox separate</h3><p>Signing in gives the portal no permission to read or send email.</p></div>
+</div>
+</section>
+<section class="permissions" aria-labelledby="gmail">
+<div>
+<span class="status">Gmail access is off</span>
+<h2 id="gmail">Optional Gmail tools</h2>
+<p>These tools are reserved for the workspace owner. They require Google approval and a separate decision for each business mailbox. Clients never need to connect Gmail.</p>
+<a href="https://workwithcolby.com/privacy#google-data">How we handle Google data</a>
+</div>
+<ol class="steps">
+<li><h3>Check for replies</h3><p>With read-only permission, a manual sync can check new message headers and labels against CRM contacts, flag possible replies and avoid duplicate follow-ups. It excludes message bodies and attachments.</p></li>
+<li><h3>Review every message</h3><p>Sending requires additional permission. The owner must document the recipient’s opt-in and confirm the sender, recipient, subject and message. Creating a campaign or saving a draft sends nothing.</p></li>
+<li><h3>Stay in control</h3><p>The owner can disconnect a mailbox in Campaigns and manage access in their Google Account. Our privacy policy explains what is removed and how to request deletion.</p></li>
+</ol>
+</section>
+</main>
+<footer><span>Work with Colby · Colby Fifer</span><nav aria-label="Policies and contact"><a href="https://workwithcolby.com/privacy">Privacy Policy</a><a href="https://workwithcolby.com/terms">Terms</a><a href="https://workwithcolby.com/#apply">Contact</a></nav></footer>
+</body>
+</html>
